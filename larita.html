@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El juego de Larita</title>
+<style>
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+margin:0;
+padding:0;
+display:flex;
+justify-content:center;
+}
+.container{max-width:720px;padding:30px}
+
+h1{text-align:center;margin-bottom:30px}
+
+.card{
+background:#1e293b;
+border-radius:16px;
+padding:22px;
+margin-bottom:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.day-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.lock{
+font-size:20px;
+opacity:0.8
+}
+
+.locked{
+opacity:0.45;
+filter:blur(1px);
+}
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:10px;
+background:#f472b6;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px
+}
+
+button:hover{
+transform:scale(1.05)
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+margin-right:8px;
+margin-top:10px
+}
+
+.hidden{display:none}
+
+.intro{
+text-align:center;
+line-height:1.6
+}
+
+.final{
+font-size:30px;
+text-align:center;
+margin-top:20px
+}
+
+.letters{
+font-size:26px;
+text-align:center;
+letter-spacing:10px;
+margin:10px 0
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>💌 El juego de Larita</h1>
+
+<div class="card intro">
+<p>Hola Larita.</p>
+<p>
+tenes que encontrar la palabra del dia y acordarte para un futuro 
+(lo que tarde con los candados notiene sentido, lo termine haciendo con ia :c)
+</p>
+<p>
+
+</p>
+<p>Buena suerte ❤️</p>
+</div>
+
+<div id="day1" class="card">
+<div class="day-title"><h3>1</h3><span class="lock">🔓</span></div>
+<p>
+es una letra que aparece en el apodo que me decis seguido
+ese que usás cuando estás cariñosa conmigo
+
+¿qué letra es?
+</p>
+<input id="a1" placeholder="tu respuesta" />
+<button onclick="check(1,'m')">Desbloquear</button>
+<p id="msg1"></p>
+</div>
+
+<div id="day2" class="card locked">
+<div class="day-title"><h3>2</h3><span class="lock">🔒</span></div>
+<div id="content2" class="hidden">
+<p>
+esta letra aparece cuando hablamos del tiempo que queremos pasar juntos.
+
+también aparece mucho en la palabra "te".
+
+¿qué letra es?
+</p>
+<input id="a2" placeholder="tu respuesta" />
+<button onclick="check(2,'t')">Desbloquear</button>
+<p id="msg2"></p>
+</div>
+</div>
+
+<div id="day3" class="card locked">
+<div class="day-title"><h3>3</h3><span class="lock">🔒</span></div>
+<div id="content3" class="hidden">
+<p>
+esta vocal aparece en palabras como amarillo, rodilla, pastilla
+
+también aparece en tu apodo
+porque en "Larita" estan las vocales más lindas
+
+¿qué letra es?
+</p>
+<input id="a3" placeholder="tu respuesta" />
+<button onclick="check(3,'a')">Desbloquear</button>
+<p id="msg3"></p>
+</div>
+</div>
+
+<div id="day4" class="card locked">
+<div class="day-title"><h3>4</h3><span class="lock">🔒</span></div>
+<div id="content4" class="hidden">
+<p>
+esta letra está en un lugar del que siempre hablamos
+
+ese viaje que soñamos hacer juntos y disfrutarlo lo mas que podamso
+
+¿qué letra aparece al final?
+</p>
+<input id="a4" placeholder="tu respuesta" />
+<button onclick="check(4,'o')">Desbloquear</button>
+<p id="msg4"></p>
+</div>
+</div>
+
+<div id="day5" class="card locked">
+<div class="day-title"><h3>5</h3><span class="lock">🔒</span></div>
+<div id="content5" class="hidden">
+<p>
+ultima pista
+
+esta vocal aparece en muchas cosas que compartimos:
+
+en las noches jugando ddNet
+en las ganas de encontrarnos
+y en palabras como ''estar''
+
+¿qué letra es?
+</p>
+<input id="a5" placeholder="tu respuesta" />
+<button onclick="check(5,'e')">Descubrir mensaje</button>
+<p id="msg5"></p>
+</div>
+</div>
+
+<div id="final" class="card hidden">
+<p class="final">Las letras eran:</p>
+<p class="letters">M T A O E</p>
+<p class="final">Ordenalas...</p>
+<p class="final">❤️ TE AMO ❤️</p>
+<p class="final">Mathechito</p>
+</div>
+
+</div>
+
+<script>
+function unlock(day){
+ let card=document.getElementById('day'+day);
+ let content=document.getElementById('content'+day);
+ card.classList.remove('locked');
+ content.classList.remove('hidden');
+ card.querySelector('.lock').textContent='🔓';
+}
+
+function check(day,correct){
+let input=document.getElementById('a'+day).value.toLowerCase().trim();
+if(input===correct){
+ document.getElementById('msg'+day).innerText='Muy bien larita, muy bien';
+ if(day<5){unlock(day+1);} 
+ if(day===5){document.getElementById('final').classList.remove('hidden');}
+}else{
+ document.getElementById('msg'+day).innerText='EEEEEEGHHH, ERRORRRRR';
+}
+}
+</script>
+
+</body>
+</html>
